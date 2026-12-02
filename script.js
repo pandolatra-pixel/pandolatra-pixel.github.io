@@ -1,58 +1,207 @@
-/* ===== Configuração (edite aqui) ===== */
+
 const CONFIG = {
   user: "pandolatra-pixel",
-  ignorar: ["pandolatra-pixel", "pandolatra-pixel.github.io"], // repos fora da lista
-  fixados: ["Projeto2", "PixelAdventure"],                      // aparecem primeiro
-  links: [
-    { nome: "GitHub", url: "https://github.com/pandolatra-pixel" }
-    // { nome: "LinkedIn", url: "https://linkedin.com/in/SEU-PERFIL" },
-    // { nome: "E-mail",   url: "mailto:seu@email.com" },
-    // { nome: "itch.io",   url: "https://SEU-USUARIO.itch.io" },
+
+  ignorar: [
+    "pandolatra-pixel",
+    "pandolatra-pixel.github.io"
   ],
-  // Descrições manuais por repositório (sobrepõem a do GitHub)
+
+  fixados: [
+    "Projeto2",
+    "PixelAdventure"
+  ],
+
+  links: [
+    { nome: "GITHUB ↗", url: "https://github.com/pandolatra-pixel" },
+    { nome: "ITCH.IO ↗", url: "https://pandrix.itch.io" }
+  ],
+
+  jogos: [
+    {
+      nome: "NeonPop",
+      desc: "Jogo desenvolvido com Construct 3.",
+      url: "https://pandrix.itch.io/neonpop",
+      tag: "CONSTRUCT 3"
+    }
+  ],
+
   descricoes: {
-    "Projeto2": "Curso de Games Unidade Carrão: segundo jogo, feito em C#.",
-    "PixelAdventure": "Jogo de plataforma 2D com Unity."
+    Projeto2: "Projeto de desenvolvimento de games em C#.",
+    PixelAdventure: "Jogo de plataforma 2D com Unity 6."
   }
 };
 
-/* ===== Utilitários ===== */
-const $ = (s) => document.querySelector(s);
-const el = (tag, attrs = {}, html = "") => {
-  const e = Object.assign(document.createElement(tag), attrs);
-  e.innerHTML = html;
-  return e;
-};
-const esc = (t = "") => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = selector => document.querySelector(selector);
 
-/* ===== Projetos via GitHub API ===== */
+const criarElemento = (tag, attrs = {}, html = "") => {
+  const element = document.createElement(tag);
+
+  Object.assign(element, attrs);
+  element.innerHTML = html;
+
+  return element;
+};
+
+const escapar = value =>
+  String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+
 async function carregarProjetos() {
-  const lista = $("#proj-list"), status = $("#proj-status");
+  const lista = $("#proj-list");
+  const status = $("#proj-status");
+
   try {
-    const r = await fetch(`https://api.github.com/users/${CONFIG.user}/repos?per_page=100&sort=updated`);
-    if (!r.ok) throw new Error(r.status);
-    const repos = (await r.json())
-      .filter((p) => !p.fork && !CONFIG.ignorar.includes(p.name))
+    const response = await fetch(
+      `https://api.github.com/users/${CONFIG.user}/repos?per_page=100&sort=updated`
+    );
+
+    if (!response.ok) {
+      throw new Error(`GitHub API: ${response.status}`);
+    }
+
+    const repositorios = await response.json();
+
+    const filtrados = repositorios
+      .filter(repo =>
+        !repo.fork &&
+        !CONFIG.ignorar.includes(repo.name)
+      )
       .sort((a, b) => {
-        const fa = CONFIG.fixados.indexOf(a.name), fb = CONFIG.fixados.indexOf(b.name);
-        return (fa < 0 ? 99 : fa) - (fb < 0 ? 99 : fb);
+        const indexA = CONFIG.fixados.indexOf(a.name);
+        const indexB = CONFIG.fixados.indexOf(b.name);
+
+        return (indexA < 0 ? 999 : indexA) -
+               (indexB < 0 ? 999 : indexB);
       });
-    if (!repos.length) { status.textContent = "Nenhum projeto público ainda."; return; }
-    status.textContent = "Direto do meu GitHub.";
-    repos.forEach((p) => {
-      const desc = CONFIG.descricoes[p.name] || p.description || "Sem descrição ainda.";
-      lista.append(el("a", { className: "card", href: p.html_url, target: "_blank", rel: "noopener" },
-        `<h3>${esc(p.name)}</h3><p>${esc(desc)}</p>
-         <div class="meta"><span>${esc(p.language || "—")}</span><span>★ ${p.stargazers_count}</span></div>`));
+
+    lista.replaceChildren();
+
+    if (!filtrados.length) {
+      status.textContent = "Nenhum projeto público encontrado.";
+      return;
+    }
+
+    status.textContent = "LIVE DATA // GITHUB REPOSITORIES";
+
+    filtrados.forEach(repo => {
+      const descricao =
+        CONFIG.descricoes[repo.name] ||
+        repo.description ||
+        "Projeto sem descrição.";
+
+      const card = criarElemento(
+        "a",
+        {
+          className: "card",
+          href: repo.html_url,
+          target: "_blank",
+          rel: "noopener noreferrer"
+        },
+        `
+          <h3>${escapar(repo.name)}</h3>
+          <p>${escapar(descricao)}</p>
+          <div class="meta">
+            <span>${escapar(repo.language || "SOURCE")}</span>
+            <span>★ ${repo.stargazers_count}</span>
+          </div>
+        `
+      );
+
+      lista.append(card);
     });
-  } catch {
-    status.innerHTML = `Não foi possível carregar agora. Veja em <a href="https://github.com/${CONFIG.user}?tab=repositories">github.com/${CONFIG.user}</a>.`;
+
+  } catch (error) {
+    console.error(error);
+
+    status.textContent = "GitHub indisponível. Consulte os repositórios diretamente.";
+
+    lista.append(
+      criarElemento(
+        "a",
+        {
+          className: "btn",
+          href: `https://github.com/${CONFIG.user}?tab=repositories`,
+          target: "_blank",
+          rel: "noopener noreferrer"
+        },
+        "OPEN GITHUB ↗"
+      )
+    );
   }
 }
 
-/* ===== Contato ===== */
-CONFIG.links.forEach((l, i) =>
-  $("#links").append(el("a", { className: "btn" + (i ? "" : " primary"), href: l.url, target: l.url.startsWith("http") ? "_blank" : "", rel: "noopener" }, esc(l.nome))));
+function carregarJogos() {
+  const lista = $("#jogos-list");
+
+  CONFIG.jogos.forEach(jogo => {
+    lista.append(
+      criarElemento(
+        "a",
+        {
+          className: "card",
+          href: jogo.url,
+          target: "_blank",
+          rel: "noopener noreferrer"
+        },
+        `
+          <h3>${escapar(jogo.nome)}</h3>
+          <p>${escapar(jogo.desc)}</p>
+          <div class="meta">
+            <span>${escapar(jogo.tag)}</span>
+            <span>PLAY ↗</span>
+          </div>
+        `
+      )
+    );
+  });
+}
+
+function carregarContatos() {
+  const container = $("#links");
+
+  CONFIG.links.forEach((link, index) => {
+    container.append(
+      criarElemento(
+        "a",
+        {
+          className: `btn ${index === 0 ? "primary" : ""}`,
+          href: link.url,
+          target: link.url.startsWith("http") ? "_blank" : "",
+          rel: "noopener noreferrer"
+        },
+        escapar(link.nome)
+      )
+    );
+  });
+}
+
+function configurarMenu() {
+  const toggle = $("#menu-toggle");
+  const nav = $("#navigation");
+
+  toggle.addEventListener("click", () => {
+    const aberto = nav.classList.toggle("open");
+
+    toggle.setAttribute("aria-expanded", String(aberto));
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
 $("#ano").textContent = new Date().getFullYear();
+
+carregarJogos();
+carregarContatos();
+configurarMenu();
 carregarProjetos();

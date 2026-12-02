@@ -1,105 +1,212 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fernando Sato (Buyu) · Portfólio</title>
-  <meta name="description" content="Portfólio de Fernando Sato (Buyu): desenvolvimento de games com Unity e C#, Java, design gráfico e modelagem 3D.">
-  <meta name="theme-color" content="#07060f">
+  <meta name="theme-color" content="#050510">
+  <meta name="description" content="Pandolatra — Software Developer, Game Developer e Creative Technologist.">
+
+  <title>PANDOLATRA // Digital Portfolio</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
 </head>
+
 <body>
-  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <canvas id="cyber-scene"></canvas>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <a class="skip" href="#main">Pular para conteúdo</a>
 
   <header class="top">
-    <a class="brand" href="#inicio" aria-label="Início">BUYU</a>
-    <nav aria-label="Principal">
-      <a href="#sobre">Sobre</a>
-      <a href="#skills">Skills</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#formacao">Formação</a>
-      <a href="#contato">Contato</a>
+    <a class="brand" href="#inicio">PANDOLATRA<span>_</span></a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="navigation">
+      <a href="#sobre">ABOUT</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#jogos">GAMES</a>
+      <a href="#projetos">PROJECTS</a>
+      <a href="#formacao">CAREER</a>
+      <a href="#contato">CONTACT</a>
     </nav>
   </header>
 
   <main id="main">
+
     <section id="inicio" class="hero">
-      <div class="hud" aria-label="Ficha do jogador">
-        <p class="hud-row"><span>JOGADOR</span><b>1</b></p>
-        <p class="hud-row"><span>CLASSE</span><b>Dev de Games &amp; Java</b></p>
-        <p class="hud-row"><span>MISSÃO</span><b>Avança Tech · Carrão</b></p>
-        <div class="xp" role="img" aria-label="Formação em andamento"><i></i></div>
+      <div class="hero-content">
+
+        <div class="system-status">
+          <span class="status-dot"></span>
+          SYSTEM ONLINE // DEVELOPER PORTFOLIO
+        </div>
+
+        <div class="hud">
+          <div class="hud-row"><span>PLAYER</span><b>BUYU</b></div>
+          <div class="hud-row"><span>CLASS</span><b>CREATIVE DEVELOPER</b></div>
+          <div class="hud-row"><span>STATUS</span><b>BUILDING FUTURE</b></div>
+          <div class="xp"><i></i></div>
+        </div>
+
+        <p class="eyebrow">// SOFTWARE · GAMES · AI · DESIGN</p>
+
+        <h1>
+          THINK<br>
+          <span>BEYOND</span><br>
+          LIMITS<span class="cursor">_</span>
+        </h1>
+
+        <p class="lead">
+          Transformando ideias em experiências interativas,
+          sistemas inteligentes e soluções criativas.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="#projetos">EXPLORE PROJECTS ↗</a>
+          <a class="btn" href="#contato">CONTACT ME</a>
+        </div>
+
+        <div class="hero-coordinates">
+          <span>CREATIVITY.exe</span>
+          <span>VERSION 2026.12</span>
+        </div>
       </div>
-      <h1>Fernando Sato <small>(Buyu)</small></h1>
-      <p class="lead">Transformo ideias em jogos e sistemas: Unity, C#, Java e um olhar de designer e modelador 3D.</p>
-      <div class="cta">
-        <a class="btn primary" href="#projetos">Ver projetos</a>
-        <a class="btn" href="#contato">Falar comigo</a>
+
+      <div class="hero-decoration">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit-core">P</div>
       </div>
     </section>
 
     <section id="sobre">
-      <h2>Sobre</h2>
+      <div class="section-label">// 01 — IDENTITY</div>
+      <h2>ABOUT <span>ME</span></h2>
+
       <div class="cols">
-        <p>Sou formado em <strong>Tecnologia em Análise e Desenvolvimento de Sistemas (TADS)</strong> e estudo Java e Desenvolvimento de Games na Avança Tech, unidade Carrão.</p>
-        <p>Antes do código, trabalhei com suporte técnico, manutenção de computadores, design gráfico e modelagem 3D. Hoje uso essa bagagem para criar jogos e soluções digitais, e uso IA para acelerar código, automação e arte.</p>
+        <article class="glass-panel">
+          <h3>WHO AM I?</h3>
+          <p>
+            Sou formado em Tecnologia em Análise e Desenvolvimento
+            de Sistemas (TADS) e estudo Java e Desenvolvimento
+            de Games na Avança Tech.
+          </p>
+        </article>
+
+        <article class="glass-panel">
+          <h3>MY BACKGROUND</h3>
+          <p>
+            Minha experiência combina desenvolvimento de software,
+            manutenção de computadores, design gráfico e modelagem 3D.
+            Utilizo inteligência artificial para acelerar criação,
+            automação e desenvolvimento.
+          </p>
+        </article>
       </div>
     </section>
 
     <section id="skills">
-      <h2>Skills</h2>
+      <div class="section-label">// 02 — TECHNOLOGY STACK</div>
+      <h2>MY <span>SKILLS</span></h2>
+
       <div class="grid3">
-        <article class="slot">
-          <h3>Programação</h3>
+        <article class="glass-panel">
+          <h3>DEVELOPMENT</h3>
           <ul class="chips">
-            <li>Java</li><li>C#</li><li>C++</li><li>Python</li><li>JavaScript</li><li>Unity</li><li>Visual Studio</li><li>Git &amp; GitHub</li>
+            <li>C#</li><li>Java</li><li>Python</li>
+            <li>JavaScript</li><li>C++</li><li>Unity</li>
+            <li>Godot</li><li>React</li><li>Git</li>
           </ul>
         </article>
-        <article class="slot">
-          <h3>Design &amp; 3D</h3>
+
+        <article class="glass-panel">
+          <h3>DESIGN & 3D</h3>
           <ul class="chips">
-            <li>Photoshop</li><li>Illustrator</li><li>CorelDRAW</li><li>Blender</li><li>SketchUp</li><li>Enscape</li>
+            <li>Photoshop</li><li>CorelDRAW</li>
+            <li>Blender</li><li>SketchUp</li>
+            <li>Enscape</li><li>UI/UX</li>
           </ul>
         </article>
-        <article class="slot">
-          <h3>Ferramentas &amp; IA</h3>
+
+        <article class="glass-panel">
+          <h3>AI & AUTOMATION</h3>
           <ul class="chips">
-            <li>Microsoft Office</li><li>Adobe Creative Cloud</li><li>IA para código</li><li>IA para imagens</li><li>Automação</li>
+            <li>Local AI</li><li>Prompt Engineering</li>
+            <li>Automation</li><li>PowerShell</li>
+            <li>Python Tools</li><li>AI-Assisted Dev</li>
           </ul>
         </article>
       </div>
     </section>
 
+    <section id="jogos">
+      <div class="section-label">// 03 — INTERACTIVE EXPERIENCES</div>
+      <h2>MY <span>GAMES</span></h2>
+      <div class="grid3" id="jogos-list"></div>
+    </section>
+
     <section id="projetos">
-      <h2>Projetos</h2>
-      <p class="hint" id="proj-status">Carregando do GitHub…</p>
+      <div class="section-label">// 04 — OPEN SOURCE</div>
+      <h2>MY <span>PROJECTS</span></h2>
+      <p class="hint" id="proj-status">Connecting to GitHub API...</p>
       <div class="grid3" id="proj-list" aria-live="polite"></div>
     </section>
 
     <section id="formacao">
-      <h2>Formação e experiência</h2>
+      <div class="section-label">// 05 — EXPERIENCE</div>
+      <h2>MY <span>JOURNEY</span></h2>
+
       <ol class="timeline">
-        <li><h3>Java e Games · Avança Tech, Carrão</h3><p>Em andamento. Programação orientada a objetos e desenvolvimento de jogos com Unity e C#.</p></li>
-        <li><h3>TADS · Análise e Desenvolvimento de Sistemas</h3><p>Formação tecnológica em desenvolvimento de software.</p></li>
-        <li><h3>Hardware e suporte técnico</h3><p>Montagem, manutenção e diagnóstico de computadores.</p></li>
-        <li><h3>Design gráfico e modelagem 3D</h3><p>Projetos visuais, modelagem, composição e visualização arquitetônica.</p></li>
+        <li>
+          <h3>Java & Game Development</h3>
+          <p>Avança Tech — Formação em andamento.</p>
+        </li>
+        <li>
+          <h3>TADS</h3>
+          <p>Tecnologia em Análise e Desenvolvimento de Sistemas.</p>
+        </li>
+        <li>
+          <h3>Hardware & Technical Support</h3>
+          <p>Montagem, manutenção e diagnóstico de computadores.</p>
+        </li>
+        <li>
+          <h3>Graphic Design & 3D</h3>
+          <p>Design gráfico, modelagem e visualização 3D.</p>
+        </li>
       </ol>
     </section>
 
     <section id="contato">
-      <h2>Contato</h2>
-      <p class="hint">Escolha um canal.</p>
+      <div class="section-label">// 06 — ESTABLISH CONNECTION</div>
+      <h2>LET'S <span>CONNECT</span></h2>
+      <p class="hint">Open to opportunities, collaborations and interesting projects.</p>
       <div class="links" id="links"></div>
     </section>
+
   </main>
 
   <footer>
-    <p>© <span id="ano"></span> Fernando Sato (Buyu). Feito com HTML, CSS e JS puros.</p>
+    <p>© <span id="ano"></span> PANDOLATRA // BUILD · CREATE · AUTOMATE · INNOVATE</p>
   </footer>
 
   <script src="script.js"></script>
+  <script type="module" src="assets/js/three-scene.js"></script>
 </body>
 </html>
