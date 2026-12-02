@@ -1,4 +1,6 @@
 
+"use strict";
+
 const CONFIG = {
   user: "pandolatra-pixel",
 
@@ -8,53 +10,64 @@ const CONFIG = {
   ],
 
   fixados: [
-    "Projeto2",
-    "PixelAdventure"
+    "OpenConstructStudio",
+    "Projeto2"
   ],
 
   links: [
-    { nome: "GITHUB ↗", url: "https://github.com/pandolatra-pixel" },
-    { nome: "ITCH.IO ↗", url: "https://pandrix.itch.io" }
+    {
+      nome: "GITHUB ↗",
+      url: "https://github.com/pandolatra-pixel"
+    },
+    {
+      nome: "ITCH.IO ↗",
+      url: "https://pandrix.itch.io"
+    }
   ],
 
   jogos: [
     {
       nome: "NeonPop",
-      desc: "Jogo desenvolvido com Construct 3.",
+      desc: "Experiência interativa desenvolvida com Construct 3.",
       url: "https://pandrix.itch.io/neonpop",
       tag: "CONSTRUCT 3"
     }
   ],
 
   descricoes: {
-    Projeto2: "Projeto de desenvolvimento de games em C#.",
-    PixelAdventure: "Jogo de plataforma 2D com Unity 6."
+    OpenConstructStudio:
+      "Editor de desenvolvimento de jogos com arquitetura C# e automação.",
+    Projeto2:
+      "Projeto acadêmico de desenvolvimento de games com Unity 6."
   }
 };
 
 const $ = selector => document.querySelector(selector);
 
-const criarElemento = (tag, attrs = {}, html = "") => {
+function criarElemento(tag, className, html = "") {
   const element = document.createElement(tag);
-
-  Object.assign(element, attrs);
+  element.className = className;
   element.innerHTML = html;
-
   return element;
-};
+}
 
-const escapar = value =>
-  String(value ?? "").replace(/[&<>"']/g, char => ({
+function escapar(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#039;"
   })[char]);
+}
 
 async function carregarProjetos() {
   const lista = $("#proj-list");
   const status = $("#proj-status");
+
+  if (!lista || !status) return;
+
+  status.textContent = "CONNECTING TO GITHUB NETWORK...";
 
   try {
     const response = await fetch(
@@ -62,7 +75,7 @@ async function carregarProjetos() {
     );
 
     if (!response.ok) {
-      throw new Error(`GitHub API: ${response.status}`);
+      throw new Error(`GitHub API HTTP ${response.status}`);
     }
 
     const repositorios = await response.json();
@@ -77,107 +90,112 @@ async function carregarProjetos() {
         const indexB = CONFIG.fixados.indexOf(b.name);
 
         return (indexA < 0 ? 999 : indexA) -
-               (indexB < 0 ? 999 : indexB);
+          (indexB < 0 ? 999 : indexB);
       });
 
     lista.replaceChildren();
 
     if (!filtrados.length) {
-      status.textContent = "Nenhum projeto público encontrado.";
+      status.textContent = "NO PUBLIC REPOSITORIES FOUND.";
       return;
     }
 
-    status.textContent = "LIVE DATA // GITHUB REPOSITORIES";
+    status.textContent =
+      `LIVE DATA // ${filtrados.length} PUBLIC REPOSITORIES`;
 
     filtrados.forEach(repo => {
       const descricao =
         CONFIG.descricoes[repo.name] ||
         repo.description ||
-        "Projeto sem descrição.";
+        "Repository without description.";
 
       const card = criarElemento(
         "a",
-        {
-          className: "card",
-          href: repo.html_url,
-          target: "_blank",
-          rel: "noopener noreferrer"
-        },
+        "card",
         `
+          <div class="panel-index">GITHUB / REPOSITORY</div>
           <h3>${escapar(repo.name)}</h3>
           <p>${escapar(descricao)}</p>
           <div class="meta">
             <span>${escapar(repo.language || "SOURCE")}</span>
-            <span>★ ${repo.stargazers_count}</span>
+            <span>★ ${Number(repo.stargazers_count) || 0}</span>
           </div>
         `
       );
+
+      card.href = repo.html_url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
 
       lista.append(card);
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("GitHub:", error);
 
-    status.textContent = "GitHub indisponível. Consulte os repositórios diretamente.";
+    status.textContent = "GITHUB API UNAVAILABLE.";
 
-    lista.append(
-      criarElemento(
-        "a",
-        {
-          className: "btn",
-          href: `https://github.com/${CONFIG.user}?tab=repositories`,
-          target: "_blank",
-          rel: "noopener noreferrer"
-        },
-        "OPEN GITHUB ↗"
-      )
+    const fallback = criarElemento(
+      "a",
+      "btn primary",
+      "ACCESS GITHUB ↗"
     );
+
+    fallback.href =
+      `https://github.com/${CONFIG.user}?tab=repositories`;
+
+    fallback.target = "_blank";
+    fallback.rel = "noopener noreferrer";
+
+    lista.append(fallback);
   }
 }
 
 function carregarJogos() {
   const lista = $("#jogos-list");
 
+  if (!lista) return;
+
   CONFIG.jogos.forEach(jogo => {
-    lista.append(
-      criarElemento(
-        "a",
-        {
-          className: "card",
-          href: jogo.url,
-          target: "_blank",
-          rel: "noopener noreferrer"
-        },
-        `
-          <h3>${escapar(jogo.nome)}</h3>
-          <p>${escapar(jogo.desc)}</p>
-          <div class="meta">
-            <span>${escapar(jogo.tag)}</span>
-            <span>PLAY ↗</span>
-          </div>
-        `
-      )
+    const card = criarElemento(
+      "a",
+      "card",
+      `
+        <div class="panel-index">PLAYABLE EXPERIENCE</div>
+        <h3>${escapar(jogo.nome)}</h3>
+        <p>${escapar(jogo.desc)}</p>
+        <div class="meta">
+          <span>${escapar(jogo.tag)}</span>
+          <span>PLAY ↗</span>
+        </div>
+      `
     );
+
+    card.href = jogo.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+
+    lista.append(card);
   });
 }
 
 function carregarContatos() {
   const container = $("#links");
 
+  if (!container) return;
+
   CONFIG.links.forEach((link, index) => {
-    container.append(
-      criarElemento(
-        "a",
-        {
-          className: `btn ${index === 0 ? "primary" : ""}`,
-          href: link.url,
-          target: link.url.startsWith("http") ? "_blank" : "",
-          rel: "noopener noreferrer"
-        },
-        escapar(link.nome)
-      )
+    const button = criarElemento(
+      "a",
+      `btn ${index === 0 ? "primary" : ""}`,
+      escapar(link.nome)
     );
+
+    button.href = link.url;
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+
+    container.append(button);
   });
 }
 
@@ -185,23 +203,42 @@ function configurarMenu() {
   const toggle = $("#menu-toggle");
   const nav = $("#navigation");
 
+  if (!toggle || !nav) return;
+
   toggle.addEventListener("click", () => {
     const aberto = nav.classList.toggle("open");
 
     toggle.setAttribute("aria-expanded", String(aberto));
+    toggle.setAttribute(
+      "aria-label",
+      aberto ? "Fechar menu" : "Abrir menu"
+    );
   });
 
   nav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       nav.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Abrir menu");
     });
   });
 }
 
-$("#ano").textContent = new Date().getFullYear();
+function iniciarPortfolio() {
+  const ano = $("#ano");
 
-carregarJogos();
-carregarContatos();
-configurarMenu();
-carregarProjetos();
+  if (ano) {
+    ano.textContent = new Date().getFullYear();
+  }
+
+  carregarJogos();
+  carregarContatos();
+  configurarMenu();
+  carregarProjetos();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarPortfolio);
+} else {
+  iniciarPortfolio();
+}

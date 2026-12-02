@@ -4,28 +4,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050510">
-  <meta name="description" content="Pandolatra — Software Developer, Game Developer e Creative Technologist.">
+  <meta name="theme-color" content="#03030c">
+  <meta name="description" content="Pandolatra — Software Developer, Game Developer, AI and Creative Technology.">
 
-  <title>PANDOLATRA // Digital Portfolio</title>
+  <title>PANDOLATRA // Cybernetic Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     }
   }
   </script>
 </head>
 
 <body>
-  <canvas id="cyber-scene"></canvas>
+  <canvas id="cyber-scene" aria-hidden="true"></canvas>
+
   <div class="scanlines"></div>
   <div class="noise"></div>
 
@@ -34,7 +36,13 @@
   <header class="top">
     <a class="brand" href="#inicio">PANDOLATRA<span>_</span></a>
 
-    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="navigation"
+    >
       <span></span><span></span><span></span>
     </button>
 
@@ -59,9 +67,22 @@
         </div>
 
         <div class="hud">
-          <div class="hud-row"><span>PLAYER</span><b>BUYU</b></div>
-          <div class="hud-row"><span>CLASS</span><b>CREATIVE DEVELOPER</b></div>
-          <div class="hud-row"><span>STATUS</span><b>BUILDING FUTURE</b></div>
+          <div class="hud-row">
+            <span>PLAYER</span>
+            <b>PANDOLATRA</b>
+          </div>
+          <div class="hud-row">
+            <span>CLASS</span>
+            <b>CREATIVE DEVELOPER</b>
+          </div>
+          <div class="hud-row">
+            <span>MISSION</span>
+            <b>BUILD THE FUTURE</b>
+          </div>
+          <div class="hud-row">
+            <span>STATUS</span>
+            <b class="online">ONLINE</b>
+          </div>
           <div class="xp"><i></i></div>
         </div>
 
@@ -85,14 +106,21 @@
 
         <div class="hero-coordinates">
           <span>CREATIVITY.exe</span>
-          <span>VERSION 2026.12</span>
+          <span>BUILD 2026.12</span>
+          <span>NEURAL NETWORK ACTIVE</span>
         </div>
       </div>
 
-      <div class="hero-decoration">
+      <div class="hero-decoration" aria-hidden="true">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
         <div class="orbit-core">P</div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>SCROLL TO EXPLORE</span>
+        <i></i>
       </div>
     </section>
 
@@ -102,6 +130,7 @@
 
       <div class="cols">
         <article class="glass-panel">
+          <div class="panel-index">01 / PROFILE</div>
           <h3>WHO AM I?</h3>
           <p>
             Sou formado em Tecnologia em Análise e Desenvolvimento
@@ -111,6 +140,7 @@
         </article>
 
         <article class="glass-panel">
+          <div class="panel-index">02 / BACKGROUND</div>
           <h3>MY BACKGROUND</h3>
           <p>
             Minha experiência combina desenvolvimento de software,
@@ -128,29 +158,44 @@
 
       <div class="grid3">
         <article class="glass-panel">
+          <div class="panel-index">01 / ENGINEERING</div>
           <h3>DEVELOPMENT</h3>
           <ul class="chips">
-            <li>C#</li><li>Java</li><li>Python</li>
-            <li>JavaScript</li><li>C++</li><li>Unity</li>
-            <li>Godot</li><li>React</li><li>Git</li>
+            <li>C#</li>
+            <li>Java</li>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>C++</li>
+            <li>Unity</li>
+            <li>Godot</li>
+            <li>React</li>
+            <li>Git</li>
           </ul>
         </article>
 
         <article class="glass-panel">
+          <div class="panel-index">02 / CREATIVE</div>
           <h3>DESIGN & 3D</h3>
           <ul class="chips">
-            <li>Photoshop</li><li>CorelDRAW</li>
-            <li>Blender</li><li>SketchUp</li>
-            <li>Enscape</li><li>UI/UX</li>
+            <li>Photoshop</li>
+            <li>CorelDRAW</li>
+            <li>Blender</li>
+            <li>SketchUp</li>
+            <li>Enscape</li>
+            <li>UI/UX</li>
           </ul>
         </article>
 
         <article class="glass-panel">
+          <div class="panel-index">03 / INTELLIGENCE</div>
           <h3>AI & AUTOMATION</h3>
           <ul class="chips">
-            <li>Local AI</li><li>Prompt Engineering</li>
-            <li>Automation</li><li>PowerShell</li>
-            <li>Python Tools</li><li>AI-Assisted Dev</li>
+            <li>Local AI</li>
+            <li>Prompt Engineering</li>
+            <li>Automation</li>
+            <li>PowerShell</li>
+            <li>Python Tools</li>
+            <li>AI-Assisted Dev</li>
           </ul>
         </article>
       </div>
@@ -159,14 +204,17 @@
     <section id="jogos">
       <div class="section-label">// 03 — INTERACTIVE EXPERIENCES</div>
       <h2>MY <span>GAMES</span></h2>
+      <p class="hint">Interactive experiences created by Pandolatra.</p>
       <div class="grid3" id="jogos-list"></div>
     </section>
 
     <section id="projetos">
       <div class="section-label">// 04 — OPEN SOURCE</div>
       <h2>MY <span>PROJECTS</span></h2>
-      <p class="hint" id="proj-status">Connecting to GitHub API...</p>
-      <div class="grid3" id="proj-list" aria-live="polite"></div>
+      <p class="hint" id="proj-status" aria-live="polite">
+        Connecting to GitHub API...
+      </p>
+      <div class="grid3" id="proj-list"></div>
     </section>
 
     <section id="formacao">
@@ -196,14 +244,19 @@
     <section id="contato">
       <div class="section-label">// 06 — ESTABLISH CONNECTION</div>
       <h2>LET'S <span>CONNECT</span></h2>
-      <p class="hint">Open to opportunities, collaborations and interesting projects.</p>
+      <p class="hint">
+        Open to opportunities, collaborations and interesting projects.
+      </p>
       <div class="links" id="links"></div>
     </section>
 
   </main>
 
   <footer>
-    <p>© <span id="ano"></span> PANDOLATRA // BUILD · CREATE · AUTOMATE · INNOVATE</p>
+    <p>
+      © <span id="ano"></span> PANDOLATRA //
+      BUILD · CREATE · AUTOMATE · INNOVATE
+    </p>
   </footer>
 
   <script src="script.js"></script>
